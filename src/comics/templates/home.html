@@ -13,13 +13,19 @@
                 {% include 'comics_list.html'%}
             {% endwith %}
         </div>
+        <p><a href="{% url 'password_reset' %}">Password Reset</a></p>
         <form action="{% url 'logout' %}" method="post">
             {% csrf_token %}
             <button type="submit">Log Out</button>
+        </form>
     {% else %}
-        <p>Welcome, guest.</p>
-        <p><a href="{% url 'password_reset' %}">Password Reset</a></p>
-        <a href="{% url 'login' %}">Log In</a>
+        <div class="mt-16 max-w-2xl mx-auto text-center">
+            <h1 class='text-4xl font-bold mb-4'>ComicHub</h1>
+            <p class="text-lg text-gray-600 mb-8">Track your comic book reading list, and see what's releasing this week.</p>
+            <div class="flex justify-center gap-4">
+                <a href="{% url 'login' %}" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded inline-block">Log In</a>
+                <a href="{% url 'signup' %}" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded inline-block">Register</a>
+            </div>
     {% endif %}
 
 </div>
