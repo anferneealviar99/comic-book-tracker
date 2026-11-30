@@ -1,19 +1,37 @@
 {% extends "base.html" %}
 
+{% load widget_tweaks %}
 {% block title %}Login{% endblock %}
 
 {% block content %}
-<div class="mt-20 block">
-    <h2>Log In</h2>
+<div class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="w-full max-w-md p-8 bg-white rounded-lg shadow-lg">
+        <h2 class = "text-2xl font-bold mb-6 text-center">Log In</h2>
+        <form method="post">
+            {% csrf_token %}
 
-    <form class="w-full max-w-sm" method="post">
-        <div class="md:flex md:items-center mb-6">
-            <div class="md:w-1/3">
-                {% csrf_token %}
-                {{ form }}
-                <button type="submit">Log In</button>
+            {% if form.errors %}
+                <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4" role="alert">
+                    <ul>
+                        {% for field, errors in form.errors.items %}
+                            {% for error in errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+            <div class="mb-4">
+                {% for field in form %}
+                <label class="block text-sm font-bold text-gray-700">{{ field.label_tag }}</label>
+                <div class="flex">
+                    {% render_field field class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"%}
+                </div>
+                {% endfor %}
             </div>
-        </div>
-    </form>
-</div>
+            <div class="text-center justify-center">
+                <button class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" type="submit">Log In</button>
+            </div>
+        </form>
+    </div>
 {% endblock %}

@@ -23,9 +23,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = os.getenv("DEBUG", "False").lower() == 'true'
 
-ALLOWED_HOSTS = ["comic-book-tracker-production.up.railway.app", 'https://comic-book-tracker-production.up.railway.app/', 'localhost', '127.0.0.1']
+ALLOWED_HOSTS = ["comic-book-tracker-production.up.railway.app", 'localhost', '127.0.0.1']
 
 
 # Application definition
@@ -150,6 +150,6 @@ METRON_API_PASSWORD = os.getenv("METRON_API_PASSWORD")
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
 
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
-SECURE_SSL_REDIRECT = True
-CSRF_COOKIE_SECURE = True
-SESSION_COOKIE_SECURE = True 
+SECURE_SSL_REDIRECT = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
+SESSION_COOKIE_SECURE = not DEBUG
