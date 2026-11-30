@@ -25,7 +25,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ["comic-book-tracker-production.up.railway.app", 'https://comic-book-tracker-production.up.railway.app/']
+ALLOWED_HOSTS = ["comic-book-tracker-production.up.railway.app", 'https://comic-book-tracker-production.up.railway.app/', 'localhost', '127.0.0.1']
 
 
 # Application definition
@@ -85,12 +85,12 @@ WSGI_APPLICATION = "comics.wsgi.application"
 
 DATABASES = {
     "default": dj_database_url.config(
-        default=f'sqlite://{BASE_DIR / 'db.sqlite3'}',
+        default=f'sqlite:///{(BASE_DIR / 'db.sqlite3').as_posix()}',
         conn_max_age=600
     )
 }
 
-CSRF_TRUSTED_ORIGINS = ["https://comic-book-tracker-production.up.railway.app/", 
+CSRF_TRUSTED_ORIGINS = ["https://comic-book-tracker-production.up.railway.app", 
                         ]
 
 # Password validation
