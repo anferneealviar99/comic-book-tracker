@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.core.cache import cache
+from django.db.models import Prefetch
 from django.http import JsonResponse
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
@@ -121,7 +122,24 @@ def user_comics(request):
     followed_comics = UserComic.objects.filter(user=request.user).select_related('comic')
     followed_comics = followed_comics.order_by(sort_by)
     
-    return render(request, 'user_comics.html', {'followed_comics': followed_comics, 'current_sort': sort_by})
+    group_by_writer = request.GET.get('group_by') == 'writer'
+    writer_groups = {}
+    if group_by_writer:
+        credits = ComicRole.objects.filter(role__name__iexact='writer').select_related('person')
+        followed_comics = followed_comics.prefetch_related(
+            Prefetch('comic__comicrole_set', queryset=credits, to_attr='writer_credits')
+        )
+        for item in followed_comics:
+            writers = {credit.person.name for credit in item.comic.writer_credits if credit.person.name}
+            for writer in writers or {'Unknown Writer'}:
+                writer_groups.setdefault(writer, []).append(item)
+
+    return render(request, 'user_comics.html', {
+        'followed_comics': followed_comics,
+        'current_sort': sort_by,
+        'group_by_writer': group_by_writer,
+        'writer_groups': sorted(writer_groups.items(), key=lambda group: group[0].casefold()),
+    })
 
 @login_required
 def add_comic(request):

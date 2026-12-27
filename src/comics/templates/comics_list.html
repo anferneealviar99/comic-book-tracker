@@ -22,6 +22,7 @@
         <p class="no-data">No followed comics. Would you like to add one?</p>
     {% endif %}
 </div>
+{% if not writer_groups or show_add_form %}
 <div class="flex items-center justify-center">
     <form class="flex items-center" action="{% url 'add_comic' %}" method="post">
         <div class = "flex items-center border-b border-teal-500 py-2">
@@ -34,3 +35,4 @@
         </div>
     </form>
 </div>
+{% endif %}
