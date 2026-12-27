@@ -3,7 +3,7 @@
 {% block content %}
 <h1 class="text-3xl font-bold px-5 mb-2">Your Comics</h1>
 <div class="mt-5 block px-6">
-    <form method='get' action="{% url 'user_comics' %}" id='sortForm' class='flex items-center gap-3 mb-6'>
+    <form method='get' action="{% url 'user_comics' %}" id='sortForm' class='flex flex-wrap items-center gap-3 mb-6'>
         <label for='sort' class='text-base font-semibold text-gray-800'>Sort by</label>
         <select name='sort' id='sort' 
             class='border border-gray-300 rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500'>
@@ -20,13 +20,22 @@
                 Series Name (Z-A)
             </option>
         </select>
+        <label class="flex items-center gap-2">
+            <input type="checkbox" name="group_by" value="writer" {% if group_by_writer %}checked{% endif %}>
+            Group by writer
+        </label>
         <button type="submit"
                 class="bg-blue-500 hover:bg-blue-700 text-white text-sm font-bold py-2 px-4 rounded-md transition-colors">
-                Sort
+                Apply
         </button>
     </form>
     {% with wrapper_class='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-6 px-5 pb-5' image_class="w-full h-auto rounded-md mb-2.5" container_class="text-center p-2.5" %}
-        {% include 'comics_list.html' %}
+        {% for writer, issues in writer_groups %}
+            <h2 class="text-xl font-semibold mt-8 mb-3 border-b border-gray-300 pb-1">{{ writer }}</h2>
+            {% include 'comics_list.html' with followed_comics=issues show_add_form=forloop.last %}
+        {% empty %}
+            {% include 'comics_list.html' %}
+        {% endfor %}
     {% endwith %}
 </div> 
 
